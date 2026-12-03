@@ -61,9 +61,11 @@ public class MissionTemplateUI : MonoBehaviour
         UpdateMissionRequirements(abilityUnlock);
     }
 
+    //Change progress UI when hovering over different abilities
     private void UpdateMissionRequirements(AbilityUnlock abilityUnlock)
     {
-        if (ProgressionManager.Instance.IsUnlocked(abilityUnlock.ability)) //If ability is fully unlocked
+        //If ability is fully unlocked, overlay unlocked display, hide mission details
+        if (ProgressionManager.Instance.IsUnlocked(abilityUnlock.ability)) 
         {
             abilityUnlockedImage.SetActive(true);
             
@@ -79,6 +81,7 @@ public class MissionTemplateUI : MonoBehaviour
     
         if (MissionManager.Instance.activeMission == abilityUnlock.ability.unlockMission)
         {
+            //If mission is not complete, show progress details and set active icon to show
             if (!MissionManager.Instance.IsComplete)
             {
                 progressText.text = (abilityUnlock.ability.unlockMission.currentAmount + " / " + abilityUnlock.ability.unlockMission.requiredAmount);
@@ -140,24 +143,40 @@ public class MissionTemplateUI : MonoBehaviour
         
     }
 
-    public void ShowMissionStatus(bool isActive)
+    public void DisplayActiveMission(bool missionAlreadyActive)
+    {
+        //If mission is already active, toggle off
+        if (missionAlreadyActive)
+        {
+            activeMissionIcon.SetActive(false);
+        }
+        //If mission was not active, set as active mission
+        else
+        {
+            activeMissionIcon.SetActive(true);
+        }
+        
+        ShowMissionStatus(missionAlreadyActive);
+    }
+
+    private void ShowMissionStatus(bool isAlreadyActive)
     {
         if (missionStatusCoroutine != null)
             StopCoroutine(missionStatusCoroutine);
         
-        missionStatusCoroutine = StartCoroutine(ShowMissionStatusText(isActive));
+        missionStatusCoroutine = StartCoroutine(ShowMissionStatusText(isAlreadyActive));
     }
     
-    private IEnumerator ShowMissionStatusText(bool isActive)
+    private IEnumerator ShowMissionStatusText(bool isAlreadyActive)
     {
-        if (isActive)
+        if (!isAlreadyActive)
             missionStatusText.text = "Mission activated!";
         else
             missionStatusText.text = "Mission deactivated!";
         
         missionStatusText.gameObject.SetActive(true);
         
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSecondsRealtime(1.5f);
 
         missionStatusText.gameObject.SetActive(false);
         

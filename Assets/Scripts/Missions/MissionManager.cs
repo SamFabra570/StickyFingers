@@ -27,6 +27,12 @@ public class MissionManager : MonoBehaviour
 
     public void StartMission(MissionData mission)
     {
+        if (!ProgressionManager.Instance.IsMissionAvailable(mission.rewardAbility))
+        {
+            Debug.Log(mission.missionName + " is not available!");
+            return;
+        }
+        
         if (ProgressionManager.Instance.IsUnlocked(mission.rewardAbility))
         {
             Debug.Log(mission.missionName + " is already complete!");
@@ -35,8 +41,7 @@ public class MissionManager : MonoBehaviour
 
         if (activeMission == mission)
         {
-            missionUI.activeMissionIcon.SetActive(false);
-            //missionUI.ShowMissionStatus(false);
+            missionUI.DisplayActiveMission(true);
 
             activeMission = null;
             
@@ -47,7 +52,7 @@ public class MissionManager : MonoBehaviour
         activeMission = null;
         activeMission = mission;
         
-        missionUI.activeMissionIcon.SetActive(true);
+        missionUI.DisplayActiveMission(false);
         //missionUI.ShowMissionStatus(true);
         
         Debug.Log("Started mission: " + mission.missionName);

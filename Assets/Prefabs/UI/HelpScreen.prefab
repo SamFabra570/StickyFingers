@@ -91,7 +91,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &4361825567549993510
 RectTransform:
   m_ObjectHideFlags: 0
@@ -937,12 +937,18 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Bienvenido a la demo de Sticky Fingers.\r\nEres un siervo del demonio,
-    y tu misi\xF3n es robar objetos valiosos para satisfacer a tu amo.\r\nSi logras
-    complacerlo con tu desempe\xF1o, te conceder\xE1 habilidades \xFAnicas que podr\xE1s
-    equipar en tu tablero de planificaci\xF3n antes de cada robo.\r\nCuando est\xE9s
-    listo, dir\xEDgete al portal diab\xF3lico para transportarte al lugar del atraco.
-    Pero ten cuidado: guardias y amenazas estar\xE1n esper\xE1ndote."
+  m_text: 'Welcome to the Sticky Fingers demo.
+
+    You are a servant of the devil,
+    and your mission is to steal valuable objects to repay your debt.
+
+    If you
+    manage to please him with your performance, you''ll be awarded with unique abilities
+    to equip at your planning desk before each heist.
+
+    When you are ready, head
+    towards the demonic portal to transport you to the scene of the heist. But be
+    warned - guards and threats will be waiting.'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a99688821322d7744a9accc3282f6e84, type: 2}
   m_sharedMaterial: {fileID: -3372539662033065125, guid: a99688821322d7744a9accc3282f6e84, type: 2}
