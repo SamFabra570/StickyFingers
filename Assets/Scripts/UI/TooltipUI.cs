@@ -9,6 +9,10 @@ using UnityEngine.UI;
 public class TooltipUI : MonoBehaviour
 {
     public static TooltipUI Instance;
+    
+    [Header("Tooltip Settings")] 
+    [SerializeField] private TextMeshProUGUI toggleTooltipText;
+    public bool hideTooltips;
 
     [Header("Tooltip Ref")] 
     [SerializeField] private GameObject tooltipObj;
@@ -52,14 +56,37 @@ public class TooltipUI : MonoBehaviour
         Hide();
     }
 
+    public void ToggleTooltips()
+    {
+        if (!hideTooltips)
+        {
+            Hide();
+            hideTooltips = true;
+
+            toggleTooltipText.text = ("Show Tooltips");
+        }
+        else
+        {
+            SetSelectedCanvasOrder();
+            
+            tooltipObj.SetActive(true);
+            hideTooltips = false;
+            
+            toggleTooltipText.text = ("Hide Tooltips");
+        }
+    }
+
     private void Show(GameObject item, Transform selectedSlot)
     {
         if (item == null)
             return;
 
-        tooltipObj.SetActive(true);
+        if (!hideTooltips)
+        {
+            tooltipObj.SetActive(true);
 
-        Canvas.ForceUpdateCanvases();
+            Canvas.ForceUpdateCanvases();
+        }
 
         PositionTooltip(selectedSlot);
 
@@ -169,7 +196,8 @@ public class TooltipUI : MonoBehaviour
 
         targetCanvas = tooltipTrigger.GetComponent<Canvas>();
 
-        SetSelectedCanvasOrder();
+        if (!hideTooltips) 
+            SetSelectedCanvasOrder();
         
         Show(tooltipTrigger, tooltipTrigger.transform);
     }

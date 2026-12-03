@@ -15,7 +15,8 @@ public class MusicManager : MonoBehaviour
     [SerializeField] private AudioClip finalTrack;
 
     [Header("References")]
-    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioSource introPlayer;
+    [SerializeField] private AudioSource loopPlayer;
 
     private Coroutine musicRoutine;
 
@@ -32,40 +33,33 @@ public class MusicManager : MonoBehaviour
 
     private void Start()
     {
-        PlayNormalMusic();
-    }
-
-    public void PlayNormalMusic()
-    {
-        StartMusicSequence(normalIntro, normalTrack);
+        introPlayer.clip = normalIntro;
+        introPlayer.loop = false;
+        
+        loopPlayer.clip = normalTrack;
+        loopPlayer.loop = true;
+        
+        loopPlayer.Play();
+        loopPlayer.Pause();
+        
+        introPlayer.Play();
+        
+        loopPlayer.PlayScheduled(AudioSettings.dspTime + normalIntro.length);
     }
 
     public void PlayFinalMusic()
     {
-        StartMusicSequence(finalIntro, finalTrack);
-    }
-
-    private void StartMusicSequence(AudioClip intro, AudioClip track)
-    {
-        if (musicRoutine != null)
-        {
-            StopCoroutine(musicRoutine);
-        }
-
-        musicRoutine = StartCoroutine(MusicSequence(intro, track));
-    }
-
-    private IEnumerator MusicSequence(AudioClip intro, AudioClip track)
-    {
-        // Play intro
-        audioSource.clip = intro;
-        audioSource.Play();
-
-        // Wait until intro finishes
-        yield return new WaitForSeconds(intro.length);
-
-        // Play main track
-        audioSource.clip = track;
-        audioSource.Play();
+        introPlayer.clip = finalIntro;
+        introPlayer.loop = false;
+        
+        loopPlayer.clip = finalTrack;
+        loopPlayer.loop = true;
+        
+        loopPlayer.Play();
+        loopPlayer.Pause();
+        
+        introPlayer.Play();
+        
+        loopPlayer.PlayScheduled(AudioSettings.dspTime + finalIntro.length); 
     }
 }

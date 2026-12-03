@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Billboard : MonoBehaviour
 {
-    [SerializeField] private Transform player;
+    //[SerializeField] private Transform player;
     Camera cam;
 
     void Start()

@@ -704,7 +704,7 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
                     ""name"": ""Joystick"",
                     ""id"": ""04e2e8d9-762f-445f-be17-d75f26a9540d"",
                     ""path"": ""2DVector"",
-                    ""interactions"": ""Press"",
+                    ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""Navigate"",
