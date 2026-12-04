@@ -1301,7 +1301,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerVisionConeVisual
   visionCone: {fileID: 0}
-  resolution: 120
+  resolution: 400
   edgeDistanceThreshold: 0.35
   edgeRefineSteps: 6
 --- !u!114 &2525507767463182419
@@ -3132,7 +3132,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc286f4d666076f41a1e2193e15e0cc1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  player: {fileID: 6159478961986830444}
 --- !u!1 &7945150919521066269
 GameObject:
   m_ObjectHideFlags: 0

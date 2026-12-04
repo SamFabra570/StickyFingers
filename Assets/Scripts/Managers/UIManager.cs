@@ -433,6 +433,7 @@ public class UIManager : MonoBehaviour
                 weightFillInv.sprite = weightFillYellow;
                 break;
             case PlayerController.WeightState.Heavy:
+            case PlayerController.WeightState.Overweight:
                 weightFill.sprite = weightFillRed;
                 weightFillInv.sprite = weightFillRed;
                 break;

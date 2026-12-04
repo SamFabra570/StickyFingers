@@ -10,6 +10,7 @@ public class VisionCone : MonoBehaviour
 
     Mesh VisionConeMesh;
     MeshFilter MeshFilter_;
+    MeshRenderer MeshRenderer_;
 
     void Awake()
     {
@@ -17,6 +18,7 @@ public class VisionCone : MonoBehaviour
         VisionConeMesh = new Mesh();
         MeshFilter_.mesh = VisionConeMesh;
         VisionAngle *= Mathf.Deg2Rad;
+        MeshRenderer_ = GetComponent<MeshRenderer>();
     }
 
     
@@ -62,6 +64,8 @@ public class VisionCone : MonoBehaviour
         VisionConeMesh.vertices = Vertices;
         VisionConeMesh.triangles = triangles;
         MeshFilter_.mesh = VisionConeMesh;
+        
+        
     }
 
 
