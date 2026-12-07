@@ -2414,6 +2414,7 @@ MonoBehaviour:
   useGravity: 1
   yVelocity: 0
   gravityMultiplier: 1
+  spriteAnimator: {fileID: 2785752502266861534}
   cameraPivot: {fileID: 0}
   cameraScript: {fileID: 0}
   playerInput: {fileID: 0}
@@ -2441,10 +2442,6 @@ MonoBehaviour:
   itemPickupUI: {fileID: 5413737246395384019}
   itemDropUI: {fileID: 0}
   playerInteraction: {fileID: 2534947787247630346}
-  playerCapsule: {fileID: 1920151274861030196}
-  wallLayer:
-    serializedVersion: 2
-    m_Bits: 16384
   playerVisualController: {fileID: 234232969625661488}
 --- !u!114 &7927132834306372734
 MonoBehaviour:
@@ -2464,19 +2461,16 @@ MonoBehaviour:
     cooldownRemaining: 0
     durationThreshold: 0
     durationRemaining: 0
-    pendingDeactivation: 0
   - ability: {fileID: 0}
     state: 0
     cooldownRemaining: 0
     durationThreshold: 0
     durationRemaining: 0
-    pendingDeactivation: 0
   - ability: {fileID: 0}
     state: 0
     cooldownRemaining: 0
     durationThreshold: 0
     durationRemaining: 0
-    pendingDeactivation: 0
 --- !u!114 &5780873342141897033
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2575,7 +2569,7 @@ MonoBehaviour:
   peripheralRadius: 3
   detectionMask:
     serializedVersion: 2
-    m_Bits: 1
+    m_Bits: 16385
   visualMask:
     serializedVersion: 2
     m_Bits: 0
@@ -3140,6 +3134,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc286f4d666076f41a1e2193e15e0cc1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  cam: {fileID: 0}
 --- !u!1 &7945150919521066269
 GameObject:
   m_ObjectHideFlags: 0

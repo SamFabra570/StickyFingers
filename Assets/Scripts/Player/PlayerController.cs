@@ -62,7 +62,7 @@ public class PlayerController : MonoBehaviour
 
     private Vector2 inputData;
     private CharacterController controller;
-    private Animator animator;
+    [SerializeField] private Animator spriteAnimator;
     
     //Camera
     [Header ("Camera Refs")]
@@ -148,7 +148,6 @@ public class PlayerController : MonoBehaviour
             DontDestroyOnLoad(this);
         
         controller = gameObject.AddComponent<CharacterController>();
-        animator = gameObject.GetComponent<Animator>();
         rend = GetComponent<Renderer>();
         feedback = GetComponent<AbilityFeedback>();
         _playerCover = GetComponent<PlayerCover>();
@@ -377,21 +376,33 @@ public class PlayerController : MonoBehaviour
         if (currentWeight < mediumThreshold) //Less than medium
         {
             currentState = WeightState.Light;
+            spriteAnimator.speed = 1;
         }
         //Medium
         else if (currentWeight >= mediumThreshold && currentWeight < heavyThreshold) //More than medium, less than heavy
         {
             currentState = WeightState.Medium;
+            spriteAnimator.speed = 0.7f;
             //currentSpeed = sprintSpeed + encumberedSpeedModifier;
         }
         //Heavy
         else if (currentWeight >= heavyThreshold && currentWeight < 1) //More than heavy, less than maximum
         {
             currentState = WeightState.Heavy;
+            spriteAnimator.speed = 0.5f;
             //currentSpeed = sprintSpeed + overencumberedSpeedModifier;
         }
         else if (currentWeight >= 1) //Greater or equal to maximum
+        {
             currentState = WeightState.Overweight;
+            spriteAnimator.speed = 0.2f;
+
+            //if (!TutorialMenu.Instance.HasCompletedTutorial(InventoryMenu.Instance.inventoryTutorial[0]))
+            if (InventoryMenu.Instance == null)
+            {
+                UIManager.Instance.PlayPromptButtonAnim();
+            }
+        }
     }
 
     private void UpdateSpeed()
@@ -588,20 +599,20 @@ public class PlayerController : MonoBehaviour
     //     return overlaps.Length > 0;
     // }
 
-    private void PlayGogglesAnim()
-    {
-        if (!gogglesUp)
-        {
-            gogglesUp = true;
-            animator.SetBool("P_Trigger", true);
-        }
-        
-        else if (gogglesUp)
-        {
-            gogglesUp = false;
-            animator.SetBool("P_Trigger", false);
-        }
-    }
+    // private void PlayGogglesAnim()
+    // {
+    //     if (!gogglesUp)
+    //     {
+    //         gogglesUp = true;
+    //         animator.SetBool("P_Trigger", true);
+    //     }
+    //     
+    //     else if (gogglesUp)
+    //     {
+    //         gogglesUp = false;
+    //         animator.SetBool("P_Trigger", false);
+    //     }
+    // }
 
     public void MovePlayerUp(float amount)
     {

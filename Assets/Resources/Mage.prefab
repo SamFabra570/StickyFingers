@@ -5433,7 +5433,7 @@ MonoBehaviour:
     m_Bits: 128
   obstacles_layer_:
     serializedVersion: 2
-    m_Bits: 1
+    m_Bits: 16385
   peripheral_radius_: 2
   detected_object_: {fileID: 0}
   detection_quality_: 0

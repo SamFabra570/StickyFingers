@@ -439,6 +439,11 @@ public class UIManager : MonoBehaviour
                 break;
         }
     }
+
+    public void PlayPromptButtonAnim()
+    {
+        openInventoryText.GetComponentInChildren<Animator>().Play("InventoryButton");
+    }
     
     public void ShowPreviewItem(InventoryItemData itemData)
     {

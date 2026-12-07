@@ -30,12 +30,12 @@ public class PlayerInteraction : MonoBehaviour
     {
         if (CanInteract(other.gameObject))
         {
-            Debug.Log("yay interaction");
+            //Debug.Log("yay interaction");
             SetInteractable(other);
         }
         else
         {
-            Debug.Log("WALLS WALLS WALLS");
+            //Debug.Log("WALLS WALLS WALLS");
         }
     }
 

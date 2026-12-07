@@ -395,7 +395,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc286f4d666076f41a1e2193e15e0cc1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Billboard
-  player: {fileID: 0}
+  cam: {fileID: 0}
 --- !u!1 &4156710769826061026
 GameObject:
   m_ObjectHideFlags: 0
@@ -5961,7 +5961,7 @@ MonoBehaviour:
     m_Bits: 128
   obstacles_layer_:
     serializedVersion: 2
-    m_Bits: 1
+    m_Bits: 16385
   peripheral_radius_: 2
   detected_object_: {fileID: 0}
   detection_quality_: 0
@@ -6037,7 +6037,7 @@ MonoBehaviour:
   VisionAngle: 120
   VisionObstructingLayer:
     serializedVersion: 2
-    m_Bits: 1
+    m_Bits: 16385
   VisionConeResolution: 120
 --- !u!1 &8026727032192146682
 GameObject:
@@ -6087,6 +6087,7 @@ MonoBehaviour:
   enemy: {fileID: 8176820604964095208}
   cam: {fileID: 0}
   spriteRenderer: {fileID: 659345752452802812}
+  animator: {fileID: 0}
   frontSprite: {fileID: 21300000, guid: c56f805892fe62644923ddae241c291d, type: 3}
   backSprite: {fileID: 21300000, guid: 2cfcd84006700f245a11b5e288695e7e, type: 3}
   sideSprite: {fileID: 21300000, guid: 758b1dea76f5a5a4aa2eb040ecd776b3, type: 3}

@@ -68,6 +68,8 @@ public class InventoryMenu : MonoBehaviour, IUIMenu
             
             TutorialMenu.Instance.CacheTutorialContent(inventoryTutorial, inventoryTutorialElements);
             
+            UIManager.Instance.openInventoryText.GetComponentInChildren<Animator>().Play("Base");
+            
             UIManager.Instance.OpenMenu("TutorialMenu");
             return;
         }
