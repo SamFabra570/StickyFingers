@@ -15,6 +15,6 @@ MonoBehaviour:
   id: ItemDescription
   title: 
   body: This section will display the details of the individual items, including
-    weight and value. If an item is marked with an exclamation mark, that indicates
+    weight and value. If an item is marked with <sprite index=0>, that indicates
     that it is needed to complete a mission.
   needsFocusedElement: 1

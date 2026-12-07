@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TutorialSegment
   id: Weight
   title: 
-  body: This will show you the current weight of your inventory. When your weight
-    gets above certain levels, you will find it harder to move quickly.
+  body: This will show you the <b>current weight</b> of your inventory. When your
+    weight gets above certain levels, you will find it harder to move quickly.
   needsFocusedElement: 1

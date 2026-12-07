@@ -33,6 +33,8 @@ public class AbilityManager : MonoBehaviour
             slot.UpdateCooldown(Time.deltaTime);
             slot.UpdateDuration(Time.deltaTime);
         }
+        
+        //CheckPendingDeactivation();
     }
 
     public void ActivateAbility(int slotIndex)
@@ -72,6 +74,12 @@ public class AbilityManager : MonoBehaviour
 
     public void DeactivateAbility(AbilitySlot slot)
     {
+        // if (slot.ability is PhaseAbility && PlayerController.Instance.IsInsideWall())
+        // {
+        //     slot.pendingDeactivation = true;
+        //     return;
+        // }
+        
         slot.ability.Deactivate(gameObject);
 
         slot.BeginCooldown();
@@ -139,4 +147,18 @@ public class AbilityManager : MonoBehaviour
                 slot.SetReady();
         }
     }
+    
+    // private void CheckPendingDeactivation()
+    // {
+    //     foreach (AbilitySlot slot in abilities)
+    //     {
+    //         if (slot == null || !slot.pendingDeactivation)
+    //             continue;
+    //
+    //         if (!PlayerController.Instance.IsInsideWall())
+    //         {
+    //             DeactivateAbility(slot);
+    //         }
+    //     }
+    // }
 }

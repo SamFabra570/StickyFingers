@@ -3,7 +3,6 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "Abilities/PhaseAbility")]
 public class PhaseAbility : Ability
 {
-    
     public override void Activate(GameObject user)
     {
         PlayerController.Instance.SetPlayerColour(abilityColour);
@@ -17,5 +16,4 @@ public class PhaseAbility : Ability
         PlayerController.Instance.gameObject.layer = LayerMask.NameToLayer("Player");
         //Debug.Log("Phase Deactivated");
     }
-    
 }

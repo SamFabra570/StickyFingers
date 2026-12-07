@@ -15,7 +15,7 @@ MonoBehaviour:
   id: Time
   title: 
   body: Finally, this is the amount of time you have to steal all you can and get
-    out safely. When this timer reaches one minute remaining, I will create a portal
-    for you to use to escape. Make sure you find it before time runs out or you will
-    lose everything!
+    out safely. When this timer reaches <b>one minute remaining</b>, I will create
+    a portal for you to escape. Make sure you find it before time runs out or you
+    will lose everything!
   needsFocusedElement: 1

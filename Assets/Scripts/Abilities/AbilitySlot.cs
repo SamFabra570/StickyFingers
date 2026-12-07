@@ -11,6 +11,8 @@ public class AbilitySlot
     public float durationThreshold;
     public float durationRemaining;
     
+    //public bool pendingDeactivation;
+    
     public bool IsReady => state == AbilityState.Ready;
 
     public bool IsOnCooldown => state == AbilityState.Cooldown;
@@ -44,6 +46,9 @@ public class AbilitySlot
     {
         if (!IsActive)
             return;
+        
+        // if (pendingDeactivation)
+        //     return;
         
         durationRemaining -= deltaTime;
 

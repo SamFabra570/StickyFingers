@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TutorialSegment
   id: InventoryWeight
   title: 
-  body: This will display your current inventory weight, as well as the current weight
-    status.
+  body: This will display your <b>current inventory weight</b>, as well as the <b>current
+    weight status</b>.
   needsFocusedElement: 1

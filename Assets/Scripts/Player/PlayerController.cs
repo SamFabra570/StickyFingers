@@ -120,6 +120,9 @@ public class PlayerController : MonoBehaviour
     public GameObject itemDropUI;
     public PlayerInteraction playerInteraction;
     
+    //[SerializeField] private CapsuleCollider playerCapsule;
+    //[SerializeField] private LayerMask wallLayer;
+    
     public PlayerVisualController playerVisualController;
 
     // How many enemy sensors currently see the player. >0 = detected (drives the detection vignette).
@@ -407,7 +410,7 @@ public class PlayerController : MonoBehaviour
                 weightModifier = heavySpeedModifier;
                 break;
             case WeightState.Overweight:
-                currentSpeed = 0;
+                currentSpeed = 0.15f;
                 return;
         }
 
@@ -567,6 +570,23 @@ public class PlayerController : MonoBehaviour
         
         isFrozen = false;
     }
+    
+    // public bool IsInsideWall()
+    // {
+    //     Transform t = playerCapsule.transform;
+    //     Vector3 center = t.TransformPoint(playerCapsule.center);
+    //
+    //     float radius = playerCapsule.radius * Mathf.Max(t.lossyScale.x, t.lossyScale.z);
+    //     float height = Mathf.Max(playerCapsule.height * t.lossyScale.y, radius * 2f);
+    //     float halfSegment = (height / 2f) - radius;
+    //
+    //     Vector3 point1 = center + t.up * halfSegment;
+    //     Vector3 point2 = center - t.up * halfSegment;
+    //
+    //     Collider[] overlaps = Physics.OverlapCapsule(point1, point2, radius, wallLayer, QueryTriggerInteraction.Ignore);
+    //
+    //     return overlaps.Length > 0;
+    // }
 
     private void PlayGogglesAnim()
     {

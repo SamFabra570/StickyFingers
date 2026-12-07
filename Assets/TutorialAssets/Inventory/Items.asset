@@ -15,5 +15,5 @@ MonoBehaviour:
   id: Items
   title: 
   body: Items you steal will appear here. The numbers in each slot will display the
-    total weight and value of the total stack of items in that slot.
+    <b>total weight and value of the stack</b> of items in that slot.
   needsFocusedElement: 1
