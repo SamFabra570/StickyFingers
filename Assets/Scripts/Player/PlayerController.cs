@@ -118,6 +118,7 @@ public class PlayerController : MonoBehaviour
     [Header("Extra References")] 
     public PopupUI itemPickupUI;
     public GameObject itemDropUI;
+    public PlayerInteraction playerInteraction;
     
     public PlayerVisualController playerVisualController;
 

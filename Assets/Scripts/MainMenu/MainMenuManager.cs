@@ -29,6 +29,7 @@ public class MainMenuManager : MonoBehaviour
         eventSystem.SetSelectedGameObject(menuStartButton);
         
         GraphicsSettings.Instance.SetFPS(1);
+        GraphicsSettings.Instance.SetVSync();
     }
 
     public void LoadScene()

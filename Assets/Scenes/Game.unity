@@ -31123,7 +31123,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e367337c60cf214f9ec07bd46288da4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TimeManager
-  countdownTime: 240
+  countdownTime: 210
   extraTime: 30
   remainingTime: 0
   timerText: {fileID: 444233885}
@@ -2394704,8 +2394704,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris pharetra
-    leo non vestibulum volutpat.
+  m_text: Light on the neck, heavy on the ledger.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a99688821322d7744a9accc3282f6e84, type: 2}
   m_sharedMaterial: {fileID: -3372539662033065125, guid: a99688821322d7744a9accc3282f6e84, type: 2}
@@ -2516436,12 +2516435,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemSpawner
   levelParent: {fileID: 4763872410089090392}
-  totalItemsToSpawn: 40
+  totalItemsToSpawn: 30
   minRoomDensity: 0.15
   maxRoomDensity: 0.3
-  commonSpawnChance: 0.5
-  uncommonSpawnChance: 0.35
-  rareSpawnChance: 0.15
+  commonSpawnChance: 0.6
+  uncommonSpawnChance: 0.3
+  rareSpawnChance: 0.1
   itemDatabase: {fileID: 11400000, guid: 6cf5d800f3923ac419144e6b49568c34, type: 2}
   spawnedItemParent: {fileID: 959435380}
   spawnHeightOffset: 0.5
@@ -2534569,37 +2534568,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1962212310}
   m_Mesh: {fileID: -2126398289486026676, guid: 2399155d36bfff24fa5da753606fe4f3, type: 3}
---- !u!1 &1962292274
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1962292275}
-  m_Layer: 0
-  m_Name: Library
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1962292275
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1962292274}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.2588186, z: -0, w: 0.965926}
-  m_LocalPosition: {x: -64.7756, y: -1.73, z: 139.41492}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 6239362161011506188}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1962353932
 GameObject:
   m_ObjectHideFlags: 0
@@ -2767940,6 +2767908,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: MainColliders
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 71029e7c639c8ef46968f6e8866118cf, type: 3}
+      propertyPath: m_Layer
+      value: 14
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2769035,6 +2769007,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GardenColliders
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 0b9870892b779544fbcda3c7d79bb508, type: 3}
+      propertyPath: m_Layer
+      value: 14
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2769991,6 +2769967,14 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 29420cf41b296ad449093bbbf2936edd, type: 3}
       propertyPath: m_Name
       value: LibColliders
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 29420cf41b296ad449093bbbf2936edd, type: 3}
+      propertyPath: m_Layer
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 29420cf41b296ad449093bbbf2936edd, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2771935,6 +2771919,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: cocinaColliders
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ffdbfcd686c34154fbf5b82503c84fc1, type: 3}
+      propertyPath: m_Layer
+      value: 14
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2772029,6 +2772017,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 5bfef615599ee4d4cb905ca362828b4c, type: 3}
       propertyPath: m_Name
       value: RoomColliders
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5bfef615599ee4d4cb905ca362828b4c, type: 3}
+      propertyPath: m_Layer
+      value: 14
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2781249,6 +2781241,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DiscoColliders
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 1d7b1c39768770b44b15b72c90b5db91, type: 3}
+      propertyPath: m_Layer
+      value: 14
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2784644,7 +2784640,6 @@ Transform:
   - {fileID: 3618042636435968019}
   - {fileID: 7498812821653924082}
   - {fileID: 3620980870586813022}
-  - {fileID: 1962292275}
   m_Father: {fileID: 4763872410089090392}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &6312828257464351220
@@ -2786494,6 +2786489,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: cf1b2302c0ab7b743ad3a73577c9c871, type: 3}
       propertyPath: m_Name
       value: LabColliders
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: cf1b2302c0ab7b743ad3a73577c9c871, type: 3}
+      propertyPath: m_Layer
+      value: 14
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2792294,7 +2792293,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
   m_IsGlobal: 0
   priority: 1
-  blendDistance: 5
+  blendDistance: 1
   weight: 1
   sharedProfile: {fileID: 11400000, guid: 3f70d8fbdf62b0d44813597b101b6370, type: 2}
 --- !u!1001 &8973230244099240089

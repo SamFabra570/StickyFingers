@@ -1,13 +1,16 @@
+using System;
 using UnityEngine;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
-public class ItemSlot : MonoBehaviour, IPointerClickHandler
+public class ItemSlot : MonoBehaviour
 {
     public InventoryItem item;
     public bool isFull;
     public Sprite emptySprite;
     public GameObject content;
+    public GameObject newItemIndicator;
     //public TMP_Text weightText;
     //public TMP_Text valueText;
     public TMP_Text stackValueText;
@@ -15,9 +18,15 @@ public class ItemSlot : MonoBehaviour, IPointerClickHandler
     public TMP_Text quantityText;
     
     public Image image;
+    public Image slotBackground;
     
     //public GameObject selectedShader;
     public bool isSelected;
+
+    private void Start()
+    {
+        slotBackground =  GetComponent<Image>();
+    }
 
     public void AddItem(InventoryItem source)
     {
@@ -38,7 +47,10 @@ public class ItemSlot : MonoBehaviour, IPointerClickHandler
         image.sprite = source.data.icon;
         
         content.SetActive(true);
+        newItemIndicator.SetActive(true);
+        SetSlotColour();
     }
+    
     public void updateItem()
     {
         if (item.data != null)
@@ -59,22 +71,10 @@ public class ItemSlot : MonoBehaviour, IPointerClickHandler
             content.SetActive(false);
         }
         
+        SetSlotColour();
     }
 
-    public void OnPointerClick(PointerEventData eventData)
-    {
-        if (eventData.button == PointerEventData.InputButton.Left)
-        {
-            ShowItemDetails();
-
-        }
-
-        if (eventData.button == PointerEventData.InputButton.Right)
-        {
-            DropItem();
-        }
-    }
-
+    //Item descriptions
     public void ShowItemDetails()
     {
         InventorySystem inventory = GameObject.Find("InventoryContainer").GetComponent<InventoryContainer>().inventorySystem;
@@ -139,7 +139,39 @@ public class ItemSlot : MonoBehaviour, IPointerClickHandler
         if (hadItem && PlayerController.Instance != null)
             PlayerController.Instance.GetComponent<PlayerSoundController>()?.PlayDrop();
         
-        UIManager.Instance.UpdateInventoryUI();
+        UIManager.Instance.UpdateInventoryUI(); //to update weight text and item values in the UI
         ShowItemDetails();
+        SetSlotColour();
+    }
+
+    public void ToggleNewItemIndicator()
+    {
+        if (newItemIndicator.activeSelf)
+            newItemIndicator.SetActive(false);
+    }
+
+    private void SetSlotColour()
+    {
+        if (slotBackground == null)
+            slotBackground = GetComponent<Image>();
+        
+        if (item.data == null)
+        {
+            slotBackground.color = Color.white;
+            return;
+        }
+        
+        switch (item.data.itemRarity)
+        {
+            case ItemRarity.Bronze:
+                slotBackground.color = new Color32(191, 221, 217, 255);
+                break;
+            case ItemRarity.Silver:
+                slotBackground.color = new Color32(124, 167, 217, 255);
+                break;
+            case ItemRarity.Gold:
+                slotBackground.color = new Color32(137, 126, 217, 255);
+                break;
+        }
     }
 }

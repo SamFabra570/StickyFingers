@@ -26,8 +26,8 @@ MonoBehaviour:
   debtThreshold: 0.138
   unlockMission: {fileID: 11400000, guid: 8e078aaed73b5f04bbe16a6b829d7d44, type: 2}
   unlockedByDefault: 1
-  duration: 5
+  duration: 4
   warningThreshold: 0.3
-  cooldown: 10
+  cooldown: 20
   flyHeight: 1.2
   flySpeed: 7.5

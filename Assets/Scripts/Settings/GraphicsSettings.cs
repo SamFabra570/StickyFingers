@@ -86,4 +86,9 @@ public class GraphicsSettings : MonoBehaviour
         
         Debug.Log("Set fullscreen to " + Screen.fullScreenMode);
     }
+
+    public void SetVSync()
+    {
+        QualitySettings.vSyncCount = 1;
+    }
 }

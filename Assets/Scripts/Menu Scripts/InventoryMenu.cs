@@ -101,6 +101,7 @@ public class InventoryMenu : MonoBehaviour, IUIMenu
         selectionImage.transform.SetAsFirstSibling();
         
         currentItemSlot = lastSelected.GetComponent<ItemSlot>();
+        currentItemSlot.ToggleNewItemIndicator();
         currentItemSlot.ShowItemDetails();
         selectionImage.transform.position = currentItemSlot.transform.position;
     }
@@ -147,7 +148,7 @@ public class InventoryMenu : MonoBehaviour, IUIMenu
                     selectionImage.transform.position = currentItemSlot.transform.position;
                     
                     //Debug.Log("sSHOW BITACHASSS");
-                    
+                    currentItemSlot.ToggleNewItemIndicator();
                     currentItemSlot.ShowItemDetails();
                 }
                 else if (lastSelected.CompareTag("SortButton"))

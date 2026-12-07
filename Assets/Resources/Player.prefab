@@ -2440,6 +2440,7 @@ MonoBehaviour:
   stealingTutorial: []
   itemPickupUI: {fileID: 5413737246395384019}
   itemDropUI: {fileID: 0}
+  playerInteraction: {fileID: 2534947787247630346}
   playerVisualController: {fileID: 234232969625661488}
 --- !u!114 &7927132834306372734
 MonoBehaviour:
@@ -3309,6 +3310,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c334a8a9e66b86c42ae44702b44e95f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteraction
+  objectInRange: {fileID: 0}
+  isInInteractRadius: 0
+  obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 16384
 --- !u!1 &8958671783602705989
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,24 +1,75 @@
+using System;
 using UnityEngine;
 
 public class PlayerInteraction : MonoBehaviour
 {
     private PlayerController player;
     
+    [SerializeField] private LayerMask obstacleLayer;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         player = PlayerController.Instance;
     }
-    
+
     private void OnTriggerEnter(Collider other)
     {
+        if (!CanInteract(other.gameObject))
+            return;
+        
         if (player.interactable != null)
         {
-            //Debug.Log("Already interacting");
             return;
         }
         
-        //Add object outline
+        SetInteractable(other);
+    }
+
+    private void OnTriggerStay(Collider other)
+    {
+        if (CanInteract(other.gameObject))
+        {
+            Debug.Log("yay interaction");
+            SetInteractable(other);
+        }
+        else
+        {
+            Debug.Log("WALLS WALLS WALLS");
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.gameObject == player.interactable)
+        {
+            UIManager.Instance.ToggleInteractText(false, "");
+            Debug.Log("Interact text off");
+        }
+        
+        if (other.CompareTag("Object"))
+        {
+            other.GetComponent<ItemController>().SetHighlighted(false);
+            
+            UIManager.Instance.DisablePreview();
+            player.objectToSteal = null;
+            player.interactable = null;
+
+        }
+        else if (other.CompareTag("Interactable"))
+        {
+            if (other.TryGetComponent(out MoleHole hole))
+            {
+                hole.playerInRange = false;
+                hole.playerTransform = null;
+            }
+            
+            player.interactable = null;
+        }
+    }
+
+    private void SetInteractable(Collider other)
+    {
         if (other.CompareTag("Object"))
         {
             other.GetComponent<ItemController>().SetHighlighted(true);
@@ -54,32 +105,21 @@ public class PlayerInteraction : MonoBehaviour
         }
     }
 
-    private void OnTriggerExit(Collider other)
+    private bool CanInteract(GameObject interactableObject)
     {
-        if (other.gameObject == player.interactable)
-        {
-            UIManager.Instance.ToggleInteractText(false, "");
-            Debug.Log("Interact text off");
-        }
+        Vector3 dir = interactableObject.transform.position - player.transform.position;
         
-        if (other.CompareTag("Object"))
-        {
-            other.GetComponent<ItemController>().SetHighlighted(false);
-            
-            UIManager.Instance.DisablePreview();
-            player.objectToSteal = null;
-            player.interactable = null;
+        float distance = dir.magnitude;
 
-        }
-        else if (other.CompareTag("Interactable"))
+        if (Physics.Raycast(transform.position, dir.normalized, distance, obstacleLayer))
         {
-            if (other.TryGetComponent(out MoleHole hole))
-            {
-                hole.playerInRange = false;
-                hole.playerTransform = null;
-            }
-            
-            player.interactable = null;
+            //canInteract = false;
+            Debug.Log("not interactable");
+            return false;
         }
+
+        Debug.Log("interactable");
+        //canInteract = true;
+        return true;
     }
 }

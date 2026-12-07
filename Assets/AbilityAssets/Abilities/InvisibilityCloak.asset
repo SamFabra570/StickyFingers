@@ -26,6 +26,6 @@ MonoBehaviour:
   debtThreshold: 0.285
   unlockMission: {fileID: 11400000, guid: 9255adf4527a5704285959ebde53e367, type: 2}
   unlockedByDefault: 1
-  duration: 10
+  duration: 6
   warningThreshold: 0.3
-  cooldown: 15
+  cooldown: 25
